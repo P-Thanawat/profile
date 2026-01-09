@@ -18,8 +18,9 @@
   </head>
   <body>
     <script>
-      import { Analytics } from "@vercel/analytics/next";
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <header>
       <div class="banner">
         <div class="banner-desc">
