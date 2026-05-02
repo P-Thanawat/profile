@@ -280,6 +280,62 @@ h2 {
   transform: scale(1.025);
 }
 
+.todo-preview {
+  display: grid;
+  height: 100%;
+  padding: 28px;
+  background:
+    linear-gradient(135deg, rgba(34, 116, 111, 0.92), rgba(23, 33, 29, 0.96)),
+    #17211d;
+  color: #f7f1e5;
+}
+
+.todo-window {
+  display: flex;
+  gap: 8px;
+  align-self: start;
+}
+
+.todo-window span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(247, 241, 229, 0.8);
+}
+
+.todo-lines {
+  display: grid;
+  gap: 12px;
+  align-self: end;
+}
+
+.todo-lines span {
+  position: relative;
+  display: block;
+  padding: 12px 14px 12px 40px;
+  border: 1px solid rgba(247, 241, 229, 0.18);
+  border-radius: 8px;
+  background: rgba(247, 241, 229, 0.1);
+  font-weight: 800;
+}
+
+.todo-lines span::before {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(247, 241, 229, 0.84);
+  border-radius: 4px;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.todo-lines .done::before {
+  background: #e75e4a;
+  border-color: #e75e4a;
+}
+
 .project-body {
   display: grid;
   gap: 16px;
@@ -298,6 +354,35 @@ h2 {
   margin-bottom: 0;
   font-size: 1.45rem;
   line-height: 1.15;
+}
+
+.stack-group {
+  display: grid;
+  gap: 10px;
+}
+
+.stack-group p {
+  margin: 0;
+  color: #17211d;
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-tags span {
+  padding: 6px 9px;
+  border: 1px solid rgba(23, 33, 29, 0.12);
+  border-radius: 8px;
+  background: rgba(23, 33, 29, 0.05);
+  color: #17211d;
+  font-size: 0.76rem;
+  font-weight: 800;
 }
 
 .project-footer {

@@ -21,6 +21,7 @@ const projects = [
     summary:
       'Retail commerce platform for Apple products and accessories, supporting a polished product discovery and shopping experience.',
     tags: ['eCommerce', 'Retail', 'Catalog'],
+    stack: ['NestJS', 'Vue', 'CMS', 'Postgres', 'Redis', '2C2P', 'KBank', 'Mailchimp', 'S3', 'AWS'],
   },
   {
     title: 'Pre Order by SPVI',
@@ -30,6 +31,7 @@ const projects = [
     summary:
       'Pre-order platform that helps customers reserve high-demand Apple launches before products officially arrive in stores.',
     tags: ['Booking', 'Launch', 'Operations'],
+    stack: ['Lambda', 'Serverless', 'DynamoDB', 'CMS', 'NestJS', 'Postgres', 'Mailchimp', 'S3'],
   },
   {
     title: 'Jim Thompson',
@@ -39,6 +41,7 @@ const projects = [
     summary:
       'Elegant storefront for Thai silk, fashion, home decor, and brand storytelling across a premium global audience.',
     tags: ['Commerce', 'CMS', 'Luxury'],
+    stack: ['NestJS', 'Postgres', 'CMS', 'SMS Service', 'Stripe', 'PayPal'],
   },
   {
     title: 'Jim Thompson Fabric',
@@ -48,6 +51,7 @@ const projects = [
     summary:
       'Fabric discovery experience for premium patterns, materials, and collections used by designers and trade customers.',
     tags: ['Catalog', 'Search', 'B2B'],
+    stack: ['NestJS', 'Directus', 'Postgres', 'Nuxt'],
   },
   {
     title: 'The Touch Clinic',
@@ -57,6 +61,7 @@ const projects = [
     summary:
       'Service-focused clinic website supporting treatment discovery for skincare, beauty, wellness, and anti-aging customers.',
     tags: ['Services', 'Content', 'Clinic'],
+    stack: ['NestJS', 'Product Service', 'YouTube API', 'Import', 'Export', 'MongoDB'],
   },
   {
     title: 'True Shopping',
@@ -66,6 +71,7 @@ const projects = [
     summary:
       'Retail platform connecting TV shopping, online commerce, and product operations for a broad Thai customer base.',
     tags: ['Marketplace', 'Retail', 'Media'],
+    stack: ['Vue', 'NestJS', 'User System', 'Frontend', 'Backend'],
   },
   {
     title: 'Tourism Thailand',
@@ -75,6 +81,17 @@ const projects = [
     summary:
       'Destination platform for discovering Thai culture, cities, beaches, events, and practical travel inspiration.',
     tags: ['Travel', 'Content', 'Discovery'],
+    stack: ['Data Integration', 'PHP', 'MariaDB'],
+  },
+  {
+    title: 'Todo Angular Go',
+    category: 'Personal Project',
+    url: 'https://todo-angular-go-frontend.vercel.app/',
+    summary:
+      'Personal todo application built to practice a full-stack workflow with an Angular frontend and Go-powered back-end services.',
+    tags: ['Personal', 'Productivity', 'Full Stack'],
+    stack: ['Angular', 'Go', 'Vercel', 'REST API'],
+    preview: 'todo',
   },
 ];
 
@@ -135,7 +152,7 @@ function App() {
 
           <aside className="hero-panel" aria-label="Profile highlights">
             <div>
-              <span>7</span>
+              <span>8</span>
               <p>featured projects</p>
             </div>
             <div>
@@ -171,13 +188,28 @@ function App() {
         <section className="work" id="work">
           <div className="section-heading">
             <p className="eyebrow">Selected Work</p>
-            <h2>Projects across commerce, services, tourism, and retail operations.</h2>
+            <h2>Projects across commerce, services, tourism, retail operations, and personal product work.</h2>
           </div>
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
                 <a className="project-image" href={project.url} target="_blank" rel="noreferrer">
-                  <img src={project.image} alt={`${project.title} website screenshot`} loading="lazy" />
+                  {project.image ? (
+                    <img src={project.image} alt={`${project.title} website screenshot`} loading="lazy" />
+                  ) : (
+                    <div className="todo-preview" aria-hidden="true">
+                      <div className="todo-window">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <div className="todo-lines">
+                        <span className="done">Build Angular UI</span>
+                        <span>Connect Go API</span>
+                        <span>Ship on Vercel</span>
+                      </div>
+                    </div>
+                  )}
                 </a>
                 <div className="project-body">
                   <div>
@@ -185,6 +217,14 @@ function App() {
                     <h3>{project.title}</h3>
                   </div>
                   <p>{project.summary}</p>
+                  <div className="stack-group" aria-label={`${project.title} technology stack`}>
+                    <p>Technology Stack</p>
+                    <div className="stack-tags">
+                      {project.stack.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                  </div>
                   <div className="project-footer">
                     <div className="tags" aria-label={`${project.title} tags`}>
                       {project.tags.map((tag) => (
@@ -212,9 +252,9 @@ function App() {
             <p className="eyebrow">Contact</p>
             <h2>Let’s build something steady, useful, and ready for real users.</h2>
           </div>
-          <a className="contact-card" href="mailto:hello@thanawat-pibunnirote.click">
+          <a className="contact-card" href="mailto:p.thanawats@gmail.com">
             <Mail size={20} aria-hidden="true" />
-            <span>hello@thanawat-pibunnirote.click</span>
+            <span>p.thanawats@gmail.com</span>
             <Code2 size={20} aria-hidden="true" />
           </a>
         </section>
